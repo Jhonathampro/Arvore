@@ -11,6 +11,7 @@ public class MenuABB {
             System.out.println("0 - sair ");
             System.out.println("1 - inserir valor na ABB ");
             System.out.println("2 - Apresentar ABB (em ordem) ");
+            System.out.println("3 - Conta a quantidade de nos do ABB");
             System.out.println("opção: ");
             opcao = le.nextInt();
             switch (opcao){
@@ -26,6 +27,9 @@ public class MenuABB {
                     System.out.println("\t Apresentacao da ABB");
                     abb.show(abb.root);
                     System.out.println();
+                    break;
+                case 3:
+                    System.out.println("Quantidade de nos do ABB " + abb.contaNos(abb.root, 0));
                     break;
                 default:
                     System.out.println("Opção invalida");
