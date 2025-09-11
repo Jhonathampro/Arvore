@@ -1,5 +1,7 @@
 package aplicacao;
 
+import arvore.ABBint;
+
 import java.util.Scanner;
 
 public class MenuABB {
@@ -12,6 +14,8 @@ public class MenuABB {
             System.out.println("1 - inserir valor na ABB ");
             System.out.println("2 - Apresentar ABB (em ordem) ");
             System.out.println("3 - Conta a quantidade de nos do ABB");
+            System.out.println("4 - Procurar o valor");
+            System.out.println("5 - Quatidade de comparações para achar um valor");
             System.out.println("opção: ");
             opcao = le.nextInt();
             switch (opcao){
@@ -30,6 +34,20 @@ public class MenuABB {
                     break;
                 case 3:
                     System.out.println("Quantidade de nos do ABB " + abb.contaNos(abb.root, 0));
+                    break;
+                case 4:
+                    System.out.println("Digite o valor a ser procurado");
+                    valor = le.nextInt();
+                    if (abb.consulta(abb.root, valor) == true){
+                        System.out.println("Valor encontrado");
+                    } else {
+                        System.out.println("Valor não encontrado");
+                    }
+                    break;
+                case 5:
+                    System.out.println("Informe o valor a pesquisar");
+                    valor = le.nextInt();
+                        System.out.println(abb.contaConsulta(abb.root, valor, 0));
                     break;
                 default:
                     System.out.println("Opção invalida");
