@@ -16,6 +16,9 @@ public class MenuABB {
             System.out.println("3 - Conta a quantidade de nos do ABB");
             System.out.println("4 - Procurar o valor");
             System.out.println("5 - Quatidade de comparações para achar um valor");
+            System.out.println("6 - Remove nó escolhido");
+            System.out.println("7 - Apresente o maior valor dentro de abb");
+            System.out.println("8 - Apresente o menor valor dentro de abb");
             System.out.println("opção: ");
             opcao = le.nextInt();
             switch (opcao){
@@ -49,9 +52,30 @@ public class MenuABB {
                     valor = le.nextInt();
                         System.out.println(abb.contaConsulta(abb.root, valor, 0));
                     break;
+                case 6:
+                    System.out.println("Informe o valor a ser removido");
+                    valor = le.nextInt();
+                    abb.root = abb.removeValor(abb.root, valor);
+                    break;
+                case 7:
+                    if(abb.root != null){
+                    System.out.println("Maior valor da abb " + abb.maximo());
+                    } else {
+                        System.out.println("Abb vazia");
+                    }
+                    break;
+                case 8:
+                    if(abb.root != null){
+                        System.out.println("Menor valor da abb " + abb.minimo());
+                    } else {
+                        System.out.println("Abb vazia");
+                    }
+                    break;
                 default:
                     System.out.println("Opção invalida");
             }
         }while(opcao != 0);
     }
+
+
 }
